@@ -89,14 +89,11 @@ secretsFile:
   key: secrets.yaml
 
 # YAML-mode Lovelace dashboards ALONGSIDE the default storage-mode dashboard.
-# The global mode stays `storage` (do NOT set mode: yaml globally — it breaks
-# HACS custom-card resource auto-registration). Dashboard files come from an
-# extraConfigMounts directory (e.g. /config/dashboards).
+# Dashboard files come from an extraConfigMounts directory (e.g.
+# /config/dashboards). There is no global `mode` (HA 2026.12 removed it): the
+# default UI dashboard and its resources stay in storage.
 lovelace:
   enabled: false
-  # Global lovelace mode. Leave as "storage" to keep the default UI dashboard
-  # editable; YAML dashboards below are added independently.
-  mode: storage
   dashboards: []
   # - urlPath: lovelace-home        # required; the dashboard's URL path
   #   filename: dashboards/home.yaml # required; relative to /config

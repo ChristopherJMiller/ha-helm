@@ -1,0 +1,27 @@
+suite: v0.6.1 no global lovelace mode
+templates:
+  - deployment.yaml
+set:
+  lovelace:
+    enabled: true
+    dashboards:
+      - urlPath: lovelace-home
+        filename: dashboards/home.yaml
+        title: Home
+tests:
+  # HA 2026.12 removed the top-level `lovelace: mode:` (it logs an error at every
+  # start); storage resources are the default without it. Each YAML dashboard
+  # still requires its own `mode: yaml`.
+  - it: emits no top-level lovelace mode
+    asserts:
+      - notMatchRegex:
+          path: spec.template.spec.initContainers[?(@.name == "generate-config")].command[2]
+          pattern: "\n  mode: "
+      - notMatchRegex:
+          path: spec.template.spec.initContainers[?(@.name == "generate-config")].command[2]
+          pattern: "mode: storage"
+  - it: keeps mode yaml on each dashboard
+    asserts:
+      - matchRegex:
+          path: spec.template.spec.initContainers[?(@.name == "generate-config")].command[2]
+          pattern: "\n      mode: yaml"

@@ -85,8 +85,8 @@ extraConfigMounts:
 
 `packages.enabled` pairs with an `extraConfigMounts` entry at `/config/packages`;
 `lovelace` YAML dashboards reference files delivered under a mounted directory
-(e.g. `/config/dashboards`). The global lovelace `mode` stays `storage` so the
-default UI dashboard and HACS custom-card resource auto-registration keep working.
+(e.g. `/config/dashboards`). The chart emits no global lovelace `mode` (HA 2026.12
+removed it), so the default UI dashboard and its resources stay in storage.
 
 ### Fail-fast Config Validation
 

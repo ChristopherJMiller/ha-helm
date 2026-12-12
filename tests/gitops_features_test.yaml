@@ -155,7 +155,7 @@ tests:
           pattern: "lovelace:"
       - matchRegex:
           path: spec.template.spec.initContainers[?(@.name == "generate-config")].command[2]
-          pattern: "mode: storage"
+          pattern: "mode: yaml"
       - matchRegex:
           path: spec.template.spec.initContainers[?(@.name == "generate-config")].command[2]
           pattern: "lovelace-home:"

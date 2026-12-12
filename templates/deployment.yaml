@@ -30,10 +30,10 @@ into that same map so exactly one `homeassistant:` block is emitted.
 {{- end -}}
 {{- $haRest := omit (.Values.haconfig | default dict) "homeassistant" -}}
 {{- $emitHa := or (gt (len $ha) 0) (and .Values.packages .Values.packages.enabled) -}}
-{{/* Build the lovelace map (YAML-mode dashboards alongside the storage dashboard). */}}
+{{/* Build the lovelace map (YAML-mode dashboards alongside the storage dashboard). No
+   top-level `mode`: HA 2026.12 removed it, and storage resources are the default. */}}
 {{- $lovelace := dict -}}
 {{- if and .Values.lovelace .Values.lovelace.enabled -}}
-  {{- $_ := set $lovelace "mode" (default "storage" .Values.lovelace.mode) -}}
   {{- $dashboards := dict -}}
   {{- range .Values.lovelace.dashboards -}}
     {{- $d := dict "mode" (default "yaml" .mode) "filename" .filename "title" .title -}}
